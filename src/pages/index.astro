@@ -1,0 +1,780 @@
+---
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/instrument-sans";
+import "@fontsource-variable/jetbrains-mono";
+import { Image } from "astro:assets";
+import editorShot from "../assets/flowbun-fullflight.png";
+import logo from "../assets/flowbun-logo.png";
+
+const github = "https://github.com/aquarat/flowbun";
+const title = "Flowbun — home automation you can type-check";
+const description =
+  "A flow-based home automation runtime: blocks are plain async TypeScript, wiring is diffable JSON on disk, and every wire is checked by tsc before it runs.";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(editorShot.src, Astro.site)} />
+    <meta property="og:url" content={Astro.site} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <nav class="nav">
+      <a class="wordmark" href="/">
+        <Image src={logo} alt="" width={56} densities={[1, 2]} />
+        <span>flowbun</span>
+      </a>
+      <div class="nav-links">
+        <a href="/docs/">Docs</a>
+        <a href={github}>GitHub</a>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">open source · bun · home assistant</p>
+        <h1>Home automation you can type&#8209;check.</h1>
+        <p class="lede">
+          Flowbun is a flow-based runtime in the spirit of Node-RED — except
+          blocks are plain async TypeScript, wiring is diffable JSON on disk,
+          and every wire is checked by <code>tsc</code> before anything runs.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/docs/getting-started/"
+            >Get started</a
+          >
+          <a class="btn btn-ghost" href={github}>GitHub</a>
+        </div>
+      </div>
+
+      <figure class="hero-graph" aria-label="A Flowbun flow graph: a scheduler node wired to a Home Assistant read of sun.sun, wired to a blind_sun_tracker block, wired to a Home Assistant cover action.">
+        <svg viewBox="0 0 560 396" role="img" aria-hidden="true">
+          <!-- wires -->
+          <path class="wire wire-trigger" d="M105,74 C105,91 300,91 300,108" />
+          <path class="wire wire-data" d="M300,168 C300,185 190,185 190,202" />
+          <path class="wire wire-action" d="M190,262 C190,279 395,279 395,296" />
+
+          <!-- relay dots: one message travelling the whole flow -->
+          <circle class="flow-dot dot-trigger" r="4">
+            <animateMotion
+              dur="2.7s"
+              repeatCount="indefinite"
+              calcMode="linear"
+              keyPoints="0;1;1"
+              keyTimes="0;0.32;1"
+              path="M105,74 C105,91 300,91 300,108"></animateMotion>
+            <animate
+              attributeName="opacity"
+              values="1;1;0;0"
+              keyTimes="0;0.31;0.33;1"
+              dur="2.7s"
+              repeatCount="indefinite"></animate>
+          </circle>
+          <circle class="flow-dot dot-data" r="4" opacity="0">
+            <animateMotion
+              dur="2.7s"
+              repeatCount="indefinite"
+              calcMode="linear"
+              keyPoints="0;0;1;1"
+              keyTimes="0;0.33;0.65;1"
+              path="M300,168 C300,185 190,185 190,202"></animateMotion>
+            <animate
+              attributeName="opacity"
+              values="0;0;1;1;0;0"
+              keyTimes="0;0.33;0.34;0.64;0.66;1"
+              dur="2.7s"
+              repeatCount="indefinite"></animate>
+          </circle>
+          <circle class="flow-dot dot-action" r="4" opacity="0">
+            <animateMotion
+              dur="2.7s"
+              repeatCount="indefinite"
+              calcMode="linear"
+              keyPoints="0;0;1"
+              keyTimes="0;0.66;0.98"
+              path="M190,262 C190,279 395,279 395,296"></animateMotion>
+            <animate
+              attributeName="opacity"
+              values="0;0;1;1;0"
+              keyTimes="0;0.66;0.67;0.97;1"
+              dur="2.7s"
+              repeatCount="indefinite"></animate>
+          </circle>
+
+          <!-- nodes -->
+          <g class="node">
+            <rect x="20" y="14" width="170" height="60" rx="10"></rect>
+            <text class="node-name" x="36" y="39">@core/scheduler</text>
+            <text class="node-sub" x="36" y="57">interval · 5 min</text>
+            <circle class="port port-trigger" cx="105" cy="74" r="4.5"></circle>
+          </g>
+          <text class="wire-label label-trigger" x="150" y="84">fired</text>
+
+          <g class="node">
+            <rect x="210" y="108" width="180" height="60" rx="10"></rect>
+            <text class="node-name" x="226" y="133">@hass/read</text>
+            <text class="node-sub" x="226" y="151">entity: sun.sun</text>
+            <circle class="port port-trigger" cx="300" cy="108" r="4.5"></circle>
+            <circle class="port port-data" cx="300" cy="168" r="4.5"></circle>
+          </g>
+          <text class="wire-label label-data" x="212" y="180">
+            result · ReadResult
+          </text>
+
+          <g class="node">
+            <rect x="80" y="202" width="220" height="60" rx="10"></rect>
+            <text class="node-name" x="96" y="227">blind_sun_tracker</text>
+            <text class="node-sub" x="96" y="245">pure · typed · stateful</text>
+            <circle class="port port-data" cx="190" cy="202" r="4.5"></circle>
+            <circle class="port port-action" cx="190" cy="262" r="4.5"></circle>
+          </g>
+          <text class="wire-label label-action" x="285" y="274">
+            setPosition · ActionCall
+          </text>
+
+          <g class="node">
+            <rect x="270" y="296" width="250" height="60" rx="10"></rect>
+            <text class="node-name" x="286" y="321">@hass/action</text>
+            <text class="node-sub" x="286" y="339">cover.living_room_blinds</text>
+            <circle class="port port-action" cx="395" cy="296" r="4.5"></circle>
+          </g>
+        </svg>
+        <figcaption>
+          data/wiring/blinds_sun_tracker.json — a real flow, running in a real
+          house
+        </figcaption>
+      </figure>
+    </header>
+
+    <section class="principles">
+      <article class="principle p-trigger">
+        <h2>Blocks are just TypeScript</h2>
+        <p>
+          Named, typed inputs and outputs on a plain async function. If you
+          need a switch statement, you write a switch statement — no expression
+          language, no palette of “switch” and “change” nodes.
+        </p>
+      </article>
+      <article class="principle p-data">
+        <h2>Wires fail at compile time</h2>
+        <p>
+          Every flow compiles through a generated assertion file with real
+          <code>tsc</code>. A wire carrying the wrong shape fails the reload —
+          and the old flow keeps running untouched.
+        </p>
+      </article>
+      <article class="principle p-action">
+        <h2>Effects live at the boundary</h2>
+        <p>
+          Only <code>@hass/*</code> blocks can touch Home Assistant, and each
+          flow runs in its own process. A crash in one flow never takes down
+          another — or your house.
+        </p>
+      </article>
+    </section>
+
+    <section class="code-section">
+      <div class="code-copy">
+        <h2>A block is a file.</h2>
+        <p>
+          Blocks live in <code>data/blocks/</code>, one TypeScript module each.
+          Wiring lives beside them as plain JSON — diffable, greppable,
+          editable in your IDE. The runtime only ever <em>reads</em> it, and
+          every write from any tool is auto-committed to its own git history.
+        </p>
+        <p>
+          State is three-scope SQLite, so a debounce timer survives reloads,
+          restarts, and <code>kill -9</code>.
+        </p>
+      </div>
+      <div class="code-card">
+        <div class="code-tab">data/blocks/debounce.ts</div>
+        <pre><code><span class="tok-kw">import</span> {"{"} defineBlock {"}"} <span class="tok-kw">from</span> <span class="tok-str">"flowbun"</span>;
+
+<span class="tok-kw">export default</span> defineBlock({"{"}
+  name: <span class="tok-str">"debounce"</span>,
+  config: {"{"} ms: <span class="tok-num">30_000</span> {"}"},
+  inputs: {"{"} signal: {"{}"} <span class="tok-kw">as</span> {"{"} state: <span class="tok-ty">string</span>; at: <span class="tok-ty">number</span> {"}"} {"}"},
+  outputs: {"{"} stable: {"{}"} <span class="tok-kw">as</span> {"{"} state: <span class="tok-ty">string</span> {"}"} {"}"},
+  <span class="tok-kw">async</span> process({"{"} signal {"}"}, ctx) {"{"}
+    <span class="tok-kw">const</span> last = <span class="tok-kw">await</span> ctx.state.block.get&lt;<span class="tok-ty">number</span>&gt;(<span class="tok-str">"lastAt"</span>);
+    <span class="tok-kw">if</span> (last !== <span class="tok-kw">undefined</span> &amp;&amp; signal.at - last &lt; ctx.config.ms) <span class="tok-kw">return</span>;
+    <span class="tok-kw">await</span> ctx.state.block.set(<span class="tok-str">"lastAt"</span>, signal.at);
+    <span class="tok-kw">return</span> {"{"} stable: {"{"} state: signal.state {"}"} {"}"};
+  {"}"},
+{"}"});</code></pre>
+      </div>
+    </section>
+
+    <section class="editor-section">
+      <div class="editor-copy">
+        <h2>The editor is optional sugar.</h2>
+        <p>
+          A browser canvas, Monaco with live typecheck errors on save,
+          structured logs filtered per node, and an embedded Claude agent that
+          edits flows through the exact same audited path you do. All of it is
+          a plain websocket client of the same on-disk files — anything the
+          editor can do, a <code>curl</code> script can do too.
+        </p>
+      </div>
+      <a class="editor-shot" href={github}>
+        <Image
+          src={editorShot}
+          alt="The Flowbun editor: block palette on the left, a wired flow on the canvas, the Claude chat panel open on the right, and a live log panel along the bottom."
+          widths={[640, 960, 1280, editorShot.width]}
+          sizes="(max-width: 1100px) 92vw, 1040px"
+        />
+      </a>
+    </section>
+
+    <section class="cta-band">
+      <h2>Wire something up.</h2>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/docs/getting-started/"
+          >Read the docs</a
+        >
+        <a class="btn btn-ghost" href={github}>Star on GitHub</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>flowbun</span>
+      <span class="footer-note">
+        Heavily AI-written, human-reviewed. Read the code before trusting it.
+      </span>
+      <div class="footer-links">
+        <a href="/docs/">Docs</a>
+        <a href={github}>GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  :root {
+    --bg: #0f1519;
+    --panel: #18212a;
+    --panel-2: #141b22;
+    --line: rgba(148, 166, 183, 0.16);
+    --text: #e9eff4;
+    --dim: #8fa0ad;
+    --trigger: #ffc24b;
+    --data: #4fd6c4;
+    --action: #ff8a70;
+    --display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+    --body: "Instrument Sans Variable", system-ui, sans-serif;
+    --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--bg);
+  }
+
+  body {
+    margin: 0;
+    color: var(--text);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.6;
+    background-image: radial-gradient(
+      circle,
+      rgba(148, 166, 183, 0.1) 1px,
+      transparent 1px
+    );
+    background-size: 26px 26px;
+  }
+
+  a {
+    color: inherit;
+  }
+
+  a:focus-visible,
+  .btn:focus-visible {
+    outline: 2px solid var(--data);
+    outline-offset: 3px;
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 0.08em 0.35em;
+  }
+
+  h1,
+  h2 {
+    font-family: var(--display);
+    line-height: 1.1;
+    margin: 0;
+  }
+
+  /* ---- nav ---- */
+  .nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .wordmark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+
+  .wordmark img {
+    border-radius: 8px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 26px;
+    font-size: 15.5px;
+  }
+
+  .nav-links a {
+    color: var(--dim);
+    text-decoration: none;
+    transition: color 120ms ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--text);
+  }
+
+  /* ---- hero ---- */
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 56px 24px 84px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 56px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--trigger);
+    margin: 0 0 18px;
+  }
+
+  h1 {
+    font-size: clamp(38px, 5.2vw, 58px);
+    font-weight: 750;
+    letter-spacing: -0.02em;
+  }
+
+  .lede {
+    color: var(--dim);
+    font-size: 19px;
+    margin: 22px 0 30px;
+    max-width: 34em;
+  }
+
+  .lede code {
+    color: var(--data);
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 16px;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 10px;
+    transition:
+      transform 120ms ease,
+      background 120ms ease;
+  }
+
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+    background: var(--data);
+    color: #062420;
+  }
+
+  .btn-ghost {
+    border: 1px solid var(--line);
+    color: var(--text);
+    background: rgba(24, 33, 42, 0.6);
+  }
+
+  /* ---- hero graph ---- */
+  .hero-graph {
+    margin: 0;
+    background:
+      radial-gradient(
+        circle,
+        rgba(148, 166, 183, 0.13) 1px,
+        transparent 1px
+      ),
+      var(--panel-2);
+    background-size: 22px 22px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 14px 10px;
+  }
+
+  .hero-graph svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .hero-graph figcaption {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--dim);
+    text-align: center;
+    padding: 8px 6px 8px;
+  }
+
+  .node rect {
+    fill: var(--panel);
+    stroke: var(--line);
+    stroke-width: 1;
+  }
+
+  .node-name {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    fill: var(--text);
+  }
+
+  .node-sub {
+    font-family: var(--mono);
+    font-size: 11px;
+    fill: var(--dim);
+  }
+
+  .wire {
+    fill: none;
+    stroke-width: 2;
+    opacity: 0.8;
+  }
+
+  .wire-trigger {
+    stroke: var(--trigger);
+  }
+
+  .wire-data {
+    stroke: var(--data);
+  }
+
+  .wire-action {
+    stroke: var(--action);
+  }
+
+  .port {
+    stroke: var(--panel-2);
+    stroke-width: 2;
+  }
+
+  .port-trigger,
+  .dot-trigger {
+    fill: var(--trigger);
+  }
+
+  .port-data,
+  .dot-data {
+    fill: var(--data);
+  }
+
+  .port-action,
+  .dot-action {
+    fill: var(--action);
+  }
+
+  .wire-label {
+    font-family: var(--mono);
+    font-size: 10px;
+  }
+
+  .label-trigger {
+    fill: var(--trigger);
+    opacity: 0.75;
+  }
+
+  .label-data {
+    fill: var(--data);
+    opacity: 0.75;
+  }
+
+  .label-action {
+    fill: var(--action);
+    opacity: 0.75;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flow-dot {
+      display: none;
+    }
+
+    .btn {
+      transition: none;
+    }
+  }
+
+  /* ---- principles ---- */
+  .principles {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 72px;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .principle {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 26px 22px;
+    position: relative;
+  }
+
+  .principle::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 26px;
+    width: 56px;
+    height: 3px;
+    border-radius: 0 0 3px 3px;
+  }
+
+  .p-trigger::before {
+    background: var(--trigger);
+  }
+
+  .p-data::before {
+    background: var(--data);
+  }
+
+  .p-action::before {
+    background: var(--action);
+  }
+
+  .principle h2 {
+    font-size: 21px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    margin-bottom: 12px;
+  }
+
+  .principle p {
+    color: var(--dim);
+    font-size: 15.5px;
+    margin: 0;
+  }
+
+  /* ---- code section ---- */
+  .code-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 88px;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: 48px;
+    align-items: center;
+  }
+
+  .code-copy h2,
+  .editor-copy h2,
+  .cta-band h2 {
+    font-size: clamp(28px, 3.4vw, 38px);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-bottom: 16px;
+  }
+
+  .code-copy p {
+    color: var(--dim);
+    font-size: 16.5px;
+  }
+
+  .code-card {
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .code-tab {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--data);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 18px;
+    background: var(--panel);
+  }
+
+  .code-card pre {
+    margin: 0;
+    padding: 20px 22px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 13.5px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+
+  /* The global inline-code pill treatment doesn't apply to the code card's
+     own block — it's already a card. */
+  .code-card pre code {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: inherit;
+  }
+
+  .tok-kw {
+    color: var(--action);
+  }
+
+  .tok-str {
+    color: var(--data);
+  }
+
+  .tok-num {
+    color: var(--trigger);
+  }
+
+  .tok-ty {
+    color: var(--trigger);
+  }
+
+  /* ---- editor section ---- */
+  .editor-section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 88px;
+    text-align: center;
+  }
+
+  .editor-copy {
+    max-width: 46em;
+    margin: 0 auto 36px;
+  }
+
+  .editor-copy p {
+    color: var(--dim);
+    font-size: 16.5px;
+  }
+
+  .editor-shot {
+    display: block;
+  }
+
+  .editor-shot img {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+  }
+
+  /* ---- cta band ---- */
+  .cta-band {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+    text-align: center;
+  }
+
+  .cta-band .cta-row {
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  /* ---- footer ---- */
+  .footer {
+    border-top: 1px solid var(--line);
+    padding: 26px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 14.5px;
+    color: var(--dim);
+  }
+
+  .footer > span:first-child {
+    font-family: var(--display);
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  .footer-note {
+    font-size: 13.5px;
+  }
+
+  .footer-links {
+    display: flex;
+    gap: 20px;
+  }
+
+  .footer-links a {
+    color: var(--dim);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--text);
+  }
+
+  /* ---- responsive ---- */
+  @media (max-width: 960px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 44px;
+      padding-top: 32px;
+      padding-bottom: 60px;
+    }
+
+    .principles {
+      grid-template-columns: 1fr;
+    }
+
+    .code-section {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+  }
+</style>

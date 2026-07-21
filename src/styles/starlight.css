@@ -1,0 +1,12 @@
+/* Align Starlight's accent with the landing page's teal "data wire" hue. */
+:root {
+  --sl-color-accent-low: #123330;
+  --sl-color-accent: #2aa79b;
+  --sl-color-accent-high: #a9e7df;
+}
+
+:root[data-theme="light"] {
+  --sl-color-accent-low: #c9efe9;
+  --sl-color-accent: #0c7f74;
+  --sl-color-accent-high: #0a3b36;
+}
