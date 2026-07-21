@@ -2,11 +2,14 @@
 import starlight from "@astrojs/starlight";
 import { defineConfig } from "astro/config";
 
+import cloudflare from "@astrojs/cloudflare";
+
 // Static output (Astro's default) — Cloudflare Pages just serves `dist/`.
 // The GitHub-linked Pages build auto-detects Astro; build command
 // `bun run build`, output directory `dist`.
 export default defineConfig({
   site: "https://flowbun.dev",
+
   integrations: [
     starlight({
       title: "Flowbun",
@@ -41,4 +44,6 @@ export default defineConfig({
       customCss: ["./src/styles/starlight.css"],
     }),
   ],
+
+  adapter: cloudflare(),
 });
