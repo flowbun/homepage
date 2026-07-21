@@ -11,16 +11,23 @@ bun run build    # static build into dist/
 bun run preview  # serve the built dist/
 ```
 
-## Deploying (Cloudflare Pages)
+## Deploying (Cloudflare Workers, static assets)
 
-Connect this repository to Cloudflare Pages with the GitHub integration:
+This is a fully static site — `wrangler.jsonc` deploys `dist/` as plain
+static assets, with **no Worker script and no SSR adapter**. In the
+Cloudflare project's build settings (GitHub-linked Workers Builds):
 
-- **Framework preset:** Astro
 - **Build command:** `bun run build`
-- **Build output directory:** `dist`
+- **Deploy command:** `npx wrangler deploy`
 - **Custom domain:** `flowbun.dev`
 
 No environment variables are required.
+
+Do **not** add `@astrojs/cloudflare` (and undo Cloudflare's auto-setup if
+it injects it): the adapter switches Astro's image handling from
+build-time pre-generation to a runtime `/_image` endpoint that a
+static-assets deployment doesn't serve — images 404. The plain static
+build pre-bakes every image variant into `dist/_astro/*.webp`.
 
 Note: `bun run build` on this repo's own dev machine (Asahi Linux, 16K page size) skips the Pagefind search index — Pagefind's prebuilt binary crashes with `jemalloc: Unsupported system page size` there. Cloudflare's x86-64 build runners are unaffected, so production builds get docs search; it's only absent from local previews.
 

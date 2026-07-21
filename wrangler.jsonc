@@ -1,0 +1,14 @@
+// Static-assets-only Worker config: `wrangler deploy` uploads dist/ as
+// plain static files — no Worker script, no server-side rendering. This
+// site is fully static; Astro pre-bakes all image variants at build time,
+// so nothing here should ever depend on a runtime /_image endpoint (the
+// @astrojs/cloudflare adapter must NOT be added — it switches Astro's
+// image handling to an on-demand endpoint this deployment doesn't run).
+{
+  "name": "homepage",
+  "compatibility_date": "2026-07-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
